@@ -1,6 +1,7 @@
 {
   "general": {
-    "comfyui_portable_url": "https://github.com/Comfy-Org/ComfyUI/releases/latest/download/ComfyUI_windows_portable_nvidia.7z",    "comfyui_install_folder": "C:\\Users\\adriano\\Desktop\\ComfyUI_windows_portable",
+    "comfyui_portable_url": "https://github.com/Comfy-Org/ComfyUI/releases/latest/download/ComfyUI_windows_portable_nvidia.7z",
+    "comfyui_install_folder": "C:\\Users\\adriano\\Desktop\\ComfyUI_windows_portable",
     "models_folder": "C:\\Users\\adriano\\Desktop\\models",
     "outputs_directory": "C:\\Users\\adriano\\SynologyDrive\\projects\\cg\\ai_generated\\outputs"
   },
