@@ -1,6 +1,7 @@
 {
   "general": {
-    "comfyui_folder": "C:\\Users\\adriano\\Desktop\\ComfyUI_windows_portable",
+    "comfyui_install_folder": "C:\\Users\\adriano\\Desktop\\ComfyUI_windows_portable",
+    "comfyui_portable_url": "https://github.com/Comfy-Org/ComfyUI/releases/latest/download/ComfyUI_windows_portable_nvidia.7z",
     "models_folder": "C:\\Users\\adriano\\Desktop\\models",
     "outputs_directory": "C:\\Users\\adriano\\SynologyDrive\\projects\\cg\\ai_generated\\outputs"
   },
@@ -20,10 +21,8 @@
       "https://github.com/jtydhr88/ComfyUI-qwenmultiangle.git",
       "https://github.com/flybirdxx/ComfyUI-Qwen-TTS.git",
       "https://github.com/MohammadAboulEla/ComfyUI-iTools.git",
-      "https://github.com/stavsap/comfyui-ollama.git",
-      "https://github.com/rgthree/rgthree-comfy.git",
-      "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler.git",
-      "https://github.com/shiimizu/ComfyUI-TiledDiffusion.git"
+      "https://github.com/yolain/ComfyUI-Easy-Use.git",
+      "https://github.com/1038lab/ComfyUI-QwenVL.git"
     ]
   }
 }
