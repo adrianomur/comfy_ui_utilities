@@ -5,6 +5,8 @@ from pathlib import Path
 
 import click
 
+from commands.custom_nodes import update_custom_nodes
+
 _TORCH_PACKAGES = ["torch", "torchvision", "torchaudio"]
 _PRINT_VERSIONS = (
     "import sys; from importlib.metadata import version; "
@@ -12,10 +14,11 @@ _PRINT_VERSIONS = (
 )
 
 
-def update_comfyui(install_folder: str | None) -> None:
+def update_comfyui(install_folder: str | None, repositories: list[str]) -> None:
     """
-    Update a ComfyUI portable install to the latest stable release, then upgrade
-    PyTorch and all the Python dependencies that release asks for.
+    Update a ComfyUI portable install to the latest stable release, install or
+    update the custom nodes in repositories, then upgrade PyTorch and all the
+    Python dependencies.
     """
     if not install_folder:
         raise ValueError("The ComfyUI install folder is not set in config.json")
@@ -31,6 +34,11 @@ def update_comfyui(install_folder: str | None) -> None:
     # Code first, so that the dependencies match the updated requirements.txt
     click.echo("Updating ComfyUI to the latest stable release...")
     _run(["cmd", "/c", str(stable_script), "nopause"], cwd=update_folder)
+
+    requirements = [
+        root / "ComfyUI" / "requirements.txt",
+        *update_custom_nodes(root / "ComfyUI", repositories),
+    ]
 
     # dependencies_script is not run directly: it would also switch ComfyUI from
     # the stable release to the development version. Only its PyTorch index is
@@ -52,12 +60,14 @@ def update_comfyui(install_folder: str | None) -> None:
         [python, "-s", "-c", _PRINT_VERSIONS, *_TORCH_PACKAGES],
         check=True, capture_output=True, text=True,
     ).stdout
+    # One call for ComfyUI and the custom nodes, so pip finds versions that suit all
+    requirement_args = [arg for path in requirements for arg in ("-r", str(path))]
     with tempfile.TemporaryDirectory() as temp_folder:
         constraints = Path(temp_folder) / "constraints.txt"
         constraints.write_text(installed)
         _run(
             [
-                *pip_upgrade, "-r", str(root / "ComfyUI" / "requirements.txt"), "pygit2",
+                *pip_upgrade, *requirement_args, "pygit2",
                 "--extra-index-url", index.group(), "-c", str(constraints),
             ],
             cwd=update_folder,
